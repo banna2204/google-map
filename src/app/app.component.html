@@ -1,8 +1,39 @@
-<input type="text" placeholder="Enter place name" [(ngModel)]="address">
-<button (click)="findAddress()">Get address</button>
+<div *ngIf="distance">
+  <p><strong>Distance:</strong> {{ distance }}</p>
+  <p><strong>Duration:</strong> {{ duration }}</p>
+</div>
 
-<google-map height="500px" width="100%" [center]="center" [zoom]="13">
+<div class="location">
+  <button (click)="getCurrentLocation()">
+    Your Location
+  </button>
 
-  <map-marker [position]="center"></map-marker>
+  <input type="text" placeholder="Enter origin" [(ngModel)]="origin" />
+  <input type="text" placeholder="Enter destination" [(ngModel)]="destination" />
 
+  <button [disabled]="loader" (click)="findAddress()">Get Address</button>
+</div>
+
+<google-map *ngIf="!loader; else loading" height="500px" width="100%" [center]="center" [zoom]="zoom">
+  <map-directions-renderer *ngIf="directionsResults$ | async as directions" [directions]="directions"
+    [options]="directionsOptions">
+  </map-directions-renderer>
+
+  <ng-container *ngIf="directionsResults$ | async as directions">
+
+    <map-marker *ngIf="directions.routes?.[0]?.legs?.[0]?.start_location"
+      [position]="directions.routes[0].legs[0].start_location" [options]="originMarkerOptions">
+    </map-marker>
+
+    <map-marker *ngIf="directions.routes?.[0]?.legs?.[0]?.end_location"
+      [position]="directions.routes[0].legs[0].end_location" [options]="destinationMarkerOptions">
+    </map-marker>
+
+  </ng-container>
 </google-map>
+
+<ng-template #loading>
+  <div class="loader-container">
+    <div class="spinner"></div>
+  </div>
+</ng-template>
