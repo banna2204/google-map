@@ -8,8 +8,8 @@
     Your Location
   </button>
 
-  <input type="text" placeholder="Enter origin" [(ngModel)]="origin" />
-  <input type="text" placeholder="Enter destination" [(ngModel)]="destination" />
+  <input type="text" placeholder="Enter origin" [(ngModel)]="origin" matTooltip="{{origin}}"/>
+  <input type="text" placeholder="Enter destination" [(ngModel)]="destination" matTooltip="{{destination}}"/>
 
   <button [disabled]="loader" (click)="findAddress()">Get Address</button>
 </div>
